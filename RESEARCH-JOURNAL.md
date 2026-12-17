@@ -1,5 +1,46 @@
 # AgentMinder simulator — research and review journal
 
+## 0. 4.2 edition (17 Dec 2026)
+
+AgentMinder 4.2 was distributed on 16 December 2026 (release notes). This edition is a complete course, not an update note: it keeps the basics and every earlier feature, and adds 4.2.
+
+**Method.** Each of the 39 TechDocs pages cited by the 4.1 edition was fetched in its 4.1 and 4.2 versions and compared. 36 pages are unchanged; AI Resource Server Applications and Gateway Routes changed in substance, and Audit Events was restructured. The 69 pages linked from the 4.2 release notes were then read, plus six approval and Virtual Model subpages. Every TechDocs link now points to 4.2, except the 4.1 and 4.1.1 release notes, which stay linked as history. `verify_evid.js` now checks every quote against the saved **4.2** page text.
+
+**Added.** A "What's new in 4.2" view; nine new concept cards (AI providers / models / credentials, Virtual Model, Guardrail, Human approval, the 4.2 route actions, Connected services and Token Broker, Workload identity, Playground preflight, Estimated cost). The architecture diagram gains AI providers and a guardrail service. The denial catalogue gains JSON-RPC 1005 (approval required), JSON-RPC 1001 (guardrail_blocked), 403 for LLM guardrail denies and 429 for Rate Limit. There are six new scenarios (guardrail block, guardrail Monitor → mask, Virtual Model failover, token budget, Playground preflight, workload identity), and the human-approval scenario is rebuilt as the working 4.2 flow. Five quiz questions, three positioning questions, 39 evidence rows and the labels "New in 4.2" and "Preview" are new.
+
+**Documentation caveat.** Some 4.2 pages still carry 4.1 wording:
+- the compliance mapping lists the human-in-the-loop queue as roadmap;
+- the AI Gateway service definition says rate-limit, webhook and wait_for_approval are "not implemented in this release";
+- What AgentMinder Does Not Do says "This represents AgentMinder 4.1 boundaries".
+
+Where these differ from the 4.2 release notes and the new feature pages, this edition follows the newer pages and shows the old wording as out of date.
+
+**Still true in 4.2.**
+- Constraints are recorded, not enforced on the body.
+- Risk does not change permit or deny.
+- The SDK does not generate DPoP proofs.
+- Automated remediation playbooks are roadmap.
+- Shadow-agent discovery and data-at-rest classification are out of scope.
+
+**Not stated by Broadcom.**
+- Which licence covers the new AI governance features. Agentic Security is still optional, with a separate licensing model.
+- Delivery dates for the Preview features (Governance, Security Vault, Digital Wallet).
+
+No press release or press coverage of 4.2 was found.
+
+**Verification for this edition.**
+
+| Check | Result |
+|---|---|
+| `verify_evid.js`: EVID quotes, inline quotes in overview, roles, concepts, quiz and scenario outcomes, and payload lines (including the 4.2 approval payloads), against the saved 4.2 pages | 263 checked, 0 problems |
+| Evidence | 139 rows from 55 pages |
+| Playwright end-to-end test: 14 views, 17 architecture nodes, 26 scenarios stepped to outcome, lab presets and variations, quiz 17/17, evidence filter, dark theme | 0 page errors, 0 console errors |
+| Overflow check at 1280, 1366, 1536 and 1920 px | 0 issues |
+
+The sections below are the 4.1 journal, kept for history.
+
+---
+
 Review date: 10 Dec 2026. This edition replaces the first journal.
 
 ## 1. Why this edition exists
